@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dubai Kunafa Factory: Misi Peluang Majemuk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --choco-dark: #2C1810;
+      --choco-milk: #5C3A21;
+      --pistachio-main: #7CB342;
+      --pistachio-bright: #9CCC65;
+      --pistachio-cream: #DCEDC8;
+      --kunafa-gold: #E6A82E;
+      --cream-bg: #FDF8F0;
+      --gold-leaf: #FFD54F;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--choco-dark);
+      background-image: radial-gradient(#e7dccb 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Pecahan matematika yang rapi dan mudah dibaca */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 700;
+      line-height: 1.08;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 5px 0;
+    }
+
+    /* Sentuhan & klik yang responsif pada semua tombol */
+    button, [role="button"], input, textarea {
+      touch-action: manipulation;
+      pointer-events: auto;
+    }
+
+    button {
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Animasi conveyor belt dan roda gigi */
+    @keyframes beltScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 0; }
+    }
+
+    @keyframes gearSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes nozzleDrop {
+      0%, 100% { transform: translateY(0px); }
+      35%, 70% { transform: translateY(14px); }
+    }
+
+    @keyframes streamPour {
+      0% { opacity: 0; transform: scaleY(0.15); }
+      25% { opacity: 1; transform: scaleY(1); }
+      80% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(0.2); }
+    }
+
+    @keyframes layerAppear {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.94); }
+      70% { opacity: 1; transform: translateY(2px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes overlayPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .belt-track {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #37474F 0px,
+        #37474F 22px,
+        #546E7A 22px,
+        #546E7A 26px,
+        #263238 26px,
+        #263238 48px
+      );
+      background-size: 48px 100%;
+    }
+
+    .belt-moving {
+      animation: beltScroll 0.45s linear infinite;
+    }
+
+    .gear-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gearSpin 2.4s linear infinite;
+    }
+
+    .gear-paused {
+      animation-play-state: paused;
+    }
+
+    .nozzle-working {
+      animation: nozzleDrop 1.25s ease-in-out;
+    }
+
+    .stream-pouring {
+      transform-origin: top center;
+      animation: streamPour 1.3s ease-in-out forwards;
+    }
+
+    .layer-appear {
+      animation: layerAppear 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .overlay-pop {
+      animation: overlayPop 0.25s ease-out forwards;
+    }
+
+    .card-shake {
+      animation: cardShake 0.4s ease-in-out;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f3eadc; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #c5a880; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9d7e54; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER PABRIK ==================== -->
+  <header class="sticky top-0 z-[50] bg-[#2C1810] text-[#FDF8F0] shadow-lg border-b-4 border-[#E6A82E]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9CCC65] to-[#558B2F] flex items-center justify-center text-2xl shadow-inner border-2 border-[#FFD54F]/60">
+          🏭
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-base sm:text-lg font-display font-bold tracking-wide text-[#FFD54F]">
+              Dubai Kunafa Factory
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-[#E6A82E]/20 border border-[#E6A82E]/50 text-[10px] font-bold text-[#FFD54F] uppercase">
+              Conveyor Lab
+            </span>
+          </div>
+          <p class="text-xs text-[#E7DCCB]">Matematika SMA/SMK • Peluang Majemuk</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" id="btn-study-header" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7CB342] hover:bg-[#689F38] active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+          <span>📖</span>
+          <span>Buku Resep & Materi</span>
+        </button>
+
+        <button type="button" id="btn-audio-header" title="Suara Efek Mesin" aria-label="Toggle Suara" class="p-2 rounded-xl bg-[#43261A] hover:bg-[#5C3A21] text-[#FFD54F] border border-[#6D4430] transition cursor-pointer">
+          🔊
+        </button>
+
+        <button type="button" id="btn-reset-header" title="Ulang Permainan" aria-label="Reset Permainan" class="p-2 rounded-xl bg-[#43261A] hover:bg-[#5C3A21] text-[#E7DCCB] border border-[#6D4430] transition cursor-pointer">
+          🔄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 relative z-[10] space-y-5">
+
+    <!-- 1. BERANDA & TUJUAN PEMBELAJARAN -->
+    <section id="screen-intro" class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-[#E6D5B8] overflow-hidden">
+        <!-- Banner Judul & Kredit -->
+        <div class="bg-gradient-to-r from-[#2C1810] via-[#4A281A] to-[#2C1810] p-6 sm:p-8 text-center">
+          <div class="inline-block px-4 py-1 rounded-full bg-[#7CB342]/25 border border-[#9CCC65] text-[#DCEDC8] text-xs font-bold tracking-wider uppercase mb-2.5">
+            ⚙️ Simulasi Pabrik Dessert & Matematika ⚙️
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-[#FFD54F] leading-tight">
+            Dubai Kunafa Factory: Misi Peluang Majemuk
+          </h1>
+          <p class="mt-2 text-sm sm:text-base font-bold text-[#9CCC65]">
+            oleh ALBANA MAISYA INZANI S.
+          </p>
+          <p class="mt-2 text-xs sm:text-sm text-[#F3E5D0] max-w-2xl mx-auto leading-relaxed">
+            Jalankan lini produksi bertahap dari piring kosong hingga menjadi <strong>Dubai Pistachio Kunafa</strong> siap saji. Di setiap tahap, piring tiba di mesin, tampil nama tahap yang besar, lalu tekan tombol soal untuk mengaktifkan mesin!
+          </p>
+        </div>
+
+        <!-- Tujuan Pembelajaran & Preview Pabrik -->
+        <div class="p-6 sm:p-8 grid md:grid-cols-5 gap-6 items-center">
+          <div class="md:col-span-3 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-[#FFF3E0] text-[#E65100] flex items-center justify-center text-lg font-bold">🎯</span>
+              <h2 class="text-xl font-bold text-[#2C1810]">Tujuan Pembelajaran</h2>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li class="flex items-start gap-3 p-3 rounded-2xl bg-[#F9FBE7] border border-[#DCE775]">
+                <span class="w-6 h-6 rounded-full bg-[#7CB342] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span class="text-sm text-[#2C1810]">
+                  <strong>Membedakan</strong> kejadian saling lepas, tidak saling lepas, saling bebas, dan kejadian bersyarat.
+                </span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-2xl bg-[#FFF8E1] border border-[#FFE082]">
+                <span class="w-6 h-6 rounded-full bg-[#E6A82E] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span class="text-sm text-[#2C1810]">
+                  <strong>Menghitung peluang</strong> kejadian majemuk menggunakan aturan penjumlahan dan aturan perkalian secara tepat.
+                </span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-2xl bg-[#EFEBE9] border border-[#D7CCC8]">
+                <span class="w-6 h-6 rounded-full bg-[#5C3A21] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span class="text-sm text-[#2C1810]">
+                  <strong>Menerapkan konsep</strong> peluang majemuk dalam masalah kontekstual sehari-hari.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ilustrasi Ringkas Lini Produksi -->
+          <div class="md:col-span-2 bg-gradient-to-b from-[#FDF8F0] to-[#F3E5D0] p-5 rounded-2xl border border-[#E6D5B8] text-center space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#558B2F]">7 Tahap Conveyor</div>
+            <div class="w-32 h-32 mx-auto bg-white rounded-full shadow-inner border-4 border-[#E6A82E]/40 flex items-center justify-center">
+              <svg viewBox="0 0 140 140" class="w-24 h-24">
+                <ellipse cx="70" cy="106" rx="56" ry="14" fill="#CFD8DC" />
+                <ellipse cx="70" cy="102" rx="46" ry="10" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+                <rect x="32" y="66" width="76" height="34" rx="11" fill="#5C3A21"/>
+                <rect x="37" y="71" width="66" height="16" rx="6" fill="#9CCC65"/>
+                <path d="M40 79 Q54 73 70 79 T100 79" stroke="#E6A82E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M34 67 Q70 55 106 67" stroke="#3E2723" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <circle cx="56" cy="60" r="3" fill="#7CB342"/>
+                <circle cx="71" cy="58" r="3.5" fill="#FFD54F"/>
+                <circle cx="85" cy="61" r="3" fill="#9CCC65"/>
+              </svg>
+            </div>
+            <p class="text-xs font-bold text-[#2C1810]">3 Nyawa • Bonus Streak • Pembahasan Instan</p>
+            <p class="text-[11px] text-stone-600">Buka Buku Resep & Materi kapan saja saat membutuhkan rumus.</p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Beranda -->
+        <div class="px-6 pb-8 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" id="btn-study-intro" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#F1F8E9] hover:bg-[#DCEDC8] text-[#33691E] font-bold border-2 border-[#7CB342] transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>📖</span>
+            <span>Buku Resep & Materi</span>
+          </button>
+          <button type="button" id="btn-start-game" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#7CB342] to-[#558B2F] hover:from-[#689F38] hover:to-[#33691E] text-white font-bold shadow-lg shadow-[#7CB342]/30 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer">
+            <span>🏭</span>
+            <span>Mulai Produksi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PANGGUNG PABRIK CONVEYOR BELT & WADAH TERPISAH DAFTAR TAHAP -->
+    <section id="screen-game" class="hidden space-y-4">
+      <!-- Status Bar Pabrik -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-md border border-[#E6D5B8] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 bg-[#FFF3E0] px-3.5 py-1.5 rounded-xl border border-[#FFE0B2]">
+          <span class="text-xs font-bold text-stone-600 uppercase">Nyawa:</span>
+          <span id="lives-display" class="text-lg leading-none">❤️❤️❤️</span>
+        </div>
+
+        <div class="flex-1 min-w-[160px] max-w-xs">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span id="station-progress-label" class="text-[#5C3A21]">Tahap 1 / 7</span>
+            <span id="layers-count-label" class="text-[#558B2F]">0 / 7 Bahan</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#EFEBE9] rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-[#E6A82E] to-[#7CB342] transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-[#F1F8E9] px-3.5 py-1.5 rounded-xl border border-[#C5E1A5] text-center">
+            <span class="text-[10px] font-bold text-[#558B2F] uppercase block leading-none">Streak</span>
+            <span id="streak-display" class="text-sm font-extrabold text-[#33691E]">🔥 0x</span>
+          </div>
+          <div class="bg-[#2C1810] px-4 py-1.5 rounded-xl text-center">
+            <span class="text-[10px] font-bold text-[#E6A82E] uppercase block leading-none">Skor</span>
+            <span id="score-display" class="text-sm sm:text-base font-extrabold text-[#FFD54F]">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panggung Mesin Pabrik & Conveyor Belt (Bersih dari daftar tahap di bawahnya) -->
+      <div class="bg-[#263238] rounded-3xl shadow-xl border-4 border-[#455A64] overflow-hidden relative z-[10]">
+        <!-- Bar Status Mesin Atas -->
+        <div class="bg-[#1C2529] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#37474F] text-white">
+          <div class="flex items-center gap-2.5">
+            <span id="machine-lamp" class="w-3.5 h-3.5 rounded-full bg-[#FFB300] border-2 border-white"></span>
+            <span id="machine-title" class="font-display font-bold text-sm sm:text-base text-[#FFD54F]">
+              Stasiun 1: ALAS COKELAT SUSU
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="belt-status-text" class="text-xs font-mono text-[#B0BEC5]">⚙️ Siap di Stasiun</span>
+            <button type="button" id="btn-reopen-question" class="hidden px-3 py-1 rounded-lg bg-[#E6A82E] hover:bg-[#FFB74D] text-[#2C1810] text-xs font-extrabold transition cursor-pointer">
+              ❓ Buka Soal
+            </button>
+            <button type="button" id="btn-finish-early" class="text-xs text-[#CFD8DC] hover:text-white underline cursor-pointer">
+              Selesai & Refleksi →
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Visual Mesin, Judul Tahap Besar & Conveyor Belt -->
+        <div class="relative w-full min-h-[340px] sm:min-h-[365px] select-none overflow-hidden flex flex-col justify-between bg-gradient-to-b from-[#37474F] via-[#2C3A40] to-[#1E272B]">
+          <!-- Kepala Mesin Dispenser di Tengah Atas -->
+          <div class="relative z-[12] flex flex-col items-center pt-1 pointer-events-none">
+            <div id="machine-nozzle" class="flex flex-col items-center">
+              <div class="w-28 sm:w-32 h-11 rounded-b-2xl bg-gradient-to-b from-[#78909C] to-[#455A64] border-x-2 border-b-2 border-[#90A4AE] shadow-lg flex items-center justify-center gap-2 px-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FFD54F]"></span>
+                <span id="nozzle-code" class="text-[11px] font-mono font-extrabold text-white tracking-wider">UNIT-01</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#9CCC65]"></span>
+              </div>
+              <div class="w-9 h-4 bg-[#546E7A] border-x-2 border-[#78909C] rounded-b-md"></div>
+            </div>
+
+            <!-- Aliran Bahan Saat Mesin Menuang/Memasang -->
+            <div id="pour-stream" class="hidden w-5 h-20 rounded-full opacity-95 shadow-md -mt-0.5"></div>
+          </div>
+
+          <!-- Header Nama Tahap Besar (Tanpa Teks Keterangan Tambahan di Bawahnya) -->
+          <div id="stage-info-banner" class="hidden relative z-[25] mx-auto max-w-xl w-[92%] my-2 bg-[#1C2529]/95 border-2 border-[#FFD54F] rounded-2xl px-5 py-4 shadow-2xl text-center overlay-pop pointer-events-auto space-y-3">
+            <h3 class="text-2xl sm:text-4xl font-bold text-[#FFD54F] leading-tight tracking-wide" id="stage-info-title">
+              TAHAP 1: ALAS COKELAT SUSU
+            </h3>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" id="btn-open-stage-question" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7CB342] to-[#558B2F] hover:from-[#689F38] hover:to-[#33691E] text-white font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer active:scale-95">
+                📝 Buka Soal Tahap Ini
+              </button>
+              <button type="button" id="btn-skip-stage" class="px-4 py-3 rounded-xl bg-[#37474F] hover:bg-[#455A64] text-[#ECEFF1] font-bold text-xs sm:text-sm border border-[#607D8B] transition cursor-pointer active:scale-95">
+                Lewati Tahap
+              </button>
+            </div>
+          </div>
+
+          <!-- Piring & 7 Lapisan Dubai Pistachio Kunafa di Atas Conveyor Belt -->
+          <div id="kunafa-carriage" class="relative z-[15] mx-auto w-[280px] sm:w-[320px] transition-transform duration-700 ease-in-out pointer-events-none" style="transform: translateX(0px);">
+            <svg viewBox="0 0 320 165" class="w-full h-[145px] sm:h-[160px] overflow-visible drop-shadow-xl">
+              <defs>
+                <radialGradient id="plateSurface" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="75%" stop-color="#F5F5F5"/>
+                  <stop offset="100%" stop-color="#CFD8DC"/>
+                </radialGradient>
+                <linearGradient id="milkChoco" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6D4C41"/>
+                  <stop offset="55%" stop-color="#4E342E"/>
+                  <stop offset="100%" stop-color="#3E2723"/>
+                </linearGradient>
+                <linearGradient id="kataifiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFB74D"/>
+                  <stop offset="55%" stop-color="#E6A82E"/>
+                  <stop offset="100%" stop-color="#BF7A1A"/>
+                </linearGradient>
+                <linearGradient id="pistachioCream" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8BC34A"/>
+                  <stop offset="50%" stop-color="#9CCC65"/>
+                  <stop offset="100%" stop-color="#7CB342"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Piring Keramik Dasar (Selalu Ada) -->
+              <ellipse cx="160" cy="142" rx="126" ry="20" fill="#B0BEC5" />
+              <ellipse cx="160" cy="139" rx="120" ry="17" fill="url(#plateSurface)" stroke="#ECEFF1" stroke-width="1.5"/>
+              <ellipse cx="160" cy="139" rx="102" ry="13" fill="none" stroke="#E6A82E" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+              <!-- TAHAP 1: Piring & Lapisan Cokelat Dasar -->
+              <g id="layer-1" class="hidden">
+                <path d="M68 106 Q68 138 160 138 Q252 138 252 106 L243 94 L77 94 Z" fill="url(#milkChoco)" stroke="#3E2723" stroke-width="1.8"/>
+                <ellipse cx="160" cy="94" rx="83" ry="12" fill="#5D4037"/>
+              </g>
+
+              <!-- TAHAP 2: Kunafa Panggang Renyah -->
+              <g id="layer-2" class="hidden">
+                <rect x="82" y="77" width="156" height="22" rx="9" fill="url(#kataifiGold)" stroke="#B26A00" stroke-width="1.4"/>
+                <g stroke="#FFF8E1" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+                  <path d="M90 83 Q108 78 126 84 T162 83 T198 84 T230 83"/>
+                  <path d="M90 91 Q110 95 130 90 T170 92 T210 90 T230 91"/>
+                </g>
+              </g>
+
+              <!-- TAHAP 3: Krim Pistachio Lumer -->
+              <g id="layer-3" class="hidden">
+                <path d="M80 75 Q160 64 240 75 L238 84 Q222 94 210 84 Q192 96 176 84 Q160 97 144 84 Q126 95 110 84 Q94 93 80 83 Z" fill="url(#pistachioCream)" stroke="#558B2F" stroke-width="1.4"/>
+                <path d="M112 84 Q112 101 117 101 Q122 101 122 84 Z" fill="#8BC34A"/>
+                <path d="M202 84 Q202 104 208 104 Q214 104 214 84 Z" fill="#8BC34A"/>
+              </g>
+
+              <!-- TAHAP 4: Cokelat Penutup -->
+              <g id="layer-4" class="hidden">
+                <path d="M76 74 Q76 50 160 50 Q244 50 244 74 Q244 81 160 81 Q76 81 76 74 Z" fill="url(#milkChoco)" stroke="#3E2723" stroke-width="1.8"/>
+                <path d="M98 63 Q128 55 158 63 T222 62" stroke="#9CCC65" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <path d="M104 69 Q136 62 168 69 T216 68" stroke="#FFD54F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- TAHAP 5: Taburan Pistachio & Daun Emas -->
+              <g id="layer-5" class="hidden">
+                <ellipse cx="128" cy="56" rx="5.5" ry="3.2" fill="#7CB342" stroke="#33691E" stroke-width="0.9"/>
+                <ellipse cx="148" cy="52" rx="6" ry="3.5" fill="#9CCC65" stroke="#33691E" stroke-width="0.9"/>
+                <ellipse cx="172" cy="53" rx="6" ry="3.2" fill="#7CB342" stroke="#33691E" stroke-width="0.9"/>
+                <ellipse cx="192" cy="57" rx="5" ry="3" fill="#AED581" stroke="#33691E" stroke-width="0.9"/>
+                <polygon points="157,48 165,46 167,52 159,54" fill="#FFD54F" stroke="#F57F17" stroke-width="0.7"/>
+                <polygon points="135,51 141,49 142,54 136,55" fill="#FFE082" stroke="#F57F17" stroke-width="0.7"/>
+                <polygon points="179,50 185,49 186,54 180,55" fill="#FFD54F" stroke="#F57F17" stroke-width="0.7"/>
+              </g>
+
+              <!-- TAHAP 6: Potongan Belah Tengah -->
+              <g id="layer-6" class="hidden">
+                <polygon points="147,50 173,50 170,136 150,136" fill="#2C1810"/>
+                <rect x="151" y="64" width="18" height="18" rx="2.5" fill="#9CCC65"/>
+                <rect x="151" y="82" width="18" height="16" rx="2.5" fill="#E6A82E"/>
+                <path d="M153 81 Q147 112 145 136 Q160 141 175 136 Q173 110 171 81 Z" fill="#8BC34A" opacity="0.9"/>
+              </g>
+
+              <!-- TAHAP 7: Kemasan Dubai Kunafa Siap Saji -->
+              <g id="layer-7" class="hidden">
+                <path d="M254 112 L282 112 L279 135 Q268 139 257 135 Z" fill="#FFD54F" stroke="#B26A00" stroke-width="1.4"/>
+                <path d="M281 117 Q290 117 290 124 Q290 131 279 131" fill="none" stroke="#B26A00" stroke-width="1.8"/>
+                <circle cx="105" cy="36" r="3" fill="#FFD54F"/>
+                <circle cx="160" cy="28" r="3.5" fill="#9CCC65"/>
+                <circle cx="215" cy="36" r="3" fill="#FFD54F"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Jalur Conveyor Belt & Roda Gigi -->
+          <div class="relative z-[10] w-full">
+            <div id="conveyor-belt" class="belt-track w-full h-7 border-y-2 border-[#78909C] shadow-inner"></div>
+            <div class="bg-[#1C2529] px-6 py-2 flex items-center justify-around border-t border-[#37474F]">
+              <svg viewBox="0 0 36 36" class="w-7 h-7">
+                <circle cx="18" cy="18" r="12" fill="none" stroke="#90A4AE" stroke-width="5" stroke-dasharray="4 2" class="factory-gear gear-paused"/>
+                <circle cx="18" cy="18" r="5" fill="#FFD54F"/>
+              </svg>
+              <svg viewBox="0 0 36 36" class="w-7 h-7">
+                <circle cx="18" cy="18" r="12" fill="none" stroke="#90A4AE" stroke-width="5" stroke-dasharray="4 2" class="factory-gear gear-paused"/>
+                <circle cx="18" cy="18" r="5" fill="#9CCC65"/>
+              </svg>
+              <svg viewBox="0 0 36 36" class="w-7 h-7">
+                <circle cx="18" cy="18" r="12" fill="none" stroke="#90A4AE" stroke-width="5" stroke-dasharray="4 2" class="factory-gear gear-paused"/>
+                <circle cx="18" cy="18" r="5" fill="#FFD54F"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wadah Terpisah di Bawah Panggung Mesin untuk Daftar Tahap 1-7 (Tidak Menutupi Mesin) -->
+      <div id="stage-selector-panel" class="bg-white rounded-2xl p-4 shadow-md border-2 border-[#E6D5B8] relative z-[20]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#5C3A21]">
+            🧭 Daftar Tahap Produksi (1–7)
+          </span>
+          <span class="text-xs font-semibold text-stone-500">
+            Klik tahap untuk berpindah atau pantau progres bahan
+          </span>
+        </div>
+        <div id="station-pills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+      </div>
+
+      <!-- OVERLAY KARTU SOAL (Hanya Muncul Saat Tombol Pemicu Dipencet) -->
+      <div id="question-overlay" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto pointer-events-auto">
+        <div id="question-card" class="overlay-pop bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-7 shadow-2xl border-4 border-[#E6A82E] my-auto relative z-[61] pointer-events-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#EFEBE9]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-stage-badge" class="px-3 py-1 rounded-xl bg-[#2C1810] text-[#FFD54F] text-xs font-bold">
+                Tahap 1 / 7
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-xl bg-[#F1F8E9] text-[#33691E] border border-[#C5E1A5] text-xs font-bold">
+                Saling Lepas
+              </span>
+              <span id="q-context-badge" class="px-3 py-1 rounded-xl bg-[#FFF3E0] text-[#E65100] text-xs font-bold">
+                🎲 Konteks
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-peek-stage" class="px-2.5 py-1 rounded-lg bg-[#EFEBE9] hover:bg-[#D7CCC8] text-[#2C1810] text-xs font-bold transition cursor-pointer">
+                👁️ Lihat Piring
+              </button>
+              <button type="button" id="btn-close-question" aria-label="Tutup Soal" class="px-2.5 py-1 rounded-lg bg-[#FFEBEE] hover:bg-[#FFCDD2] text-[#B71C1C] text-xs font-bold transition cursor-pointer">
+                ✕ Tutup
+              </button>
+            </div>
+          </div>
+
+          <p id="q-prompt" class="mt-4 text-base sm:text-lg text-[#2C1810] leading-relaxed font-medium">
+            Memuat soal...
+          </p>
+
+          <div id="options-list" class="mt-5 grid sm:grid-cols-2 gap-3"></div>
+
+          <!-- Pembahasan Instan & Tombol Lanjut -->
+          <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-2">
+            <div class="flex items-start gap-3">
+              <span id="feedback-icon" class="text-2xl shrink-0">✅</span>
+              <div class="flex-1 space-y-2">
+                <h4 id="feedback-heading" class="font-bold text-base sm:text-lg">Pembahasan</h4>
+                <div id="feedback-steps" class="text-sm text-stone-800 leading-relaxed space-y-1.5 bg-white/85 p-3.5 rounded-xl border border-black/10"></div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+              <button type="button" id="btn-next-stage" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7CB342] to-[#558B2F] hover:from-[#689F38] hover:to-[#33691E] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer active:scale-95">
+                <span id="btn-next-label">Lanjut ke Tahap Berikutnya</span>
+                <span>➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN REFLEKSI PEMBELAJARAN -->
+    <section id="screen-reflection" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-[#E6D5B8] overflow-hidden">
+        <div class="bg-gradient-to-r from-[#2C1810] via-[#4A281A] to-[#2C1810] p-6 sm:p-8 text-center text-white">
+          <div class="text-4xl mb-2">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#FFD54F]">
+            Hasil Dubai Pistachio Kunafa & Refleksi Belajar
+          </h2>
+          <p class="text-xs sm:text-sm text-[#F3E5D0] mt-1">
+            Dubai Kunafa Factory • Materi Peluang Majemuk SMA/SMK (oleh ALBANA MAISYA INZANI S.)
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-7">
+          <!-- Visual Hasil Akhir Dubai Pistachio Kunafa & Status Tiap Bahan -->
+          <div class="bg-gradient-to-b from-[#FDF8F0] to-[#F3E5D0] p-5 sm:p-6 rounded-3xl border-2 border-[#E6D5B8] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-lg sm:text-2xl text-[#2C1810]">
+                🍽️ Hasil Akhir Dubai Pistachio Kunafa Kamu
+              </h3>
+              <span id="final-dish-badge" class="px-3.5 py-1 rounded-full bg-[#2C1810] text-[#FFD54F] text-xs font-extrabold">
+                0 / 7 Bahan Terpasang
+              </span>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-6 bg-white rounded-2xl border-2 border-[#E6D5B8] p-3 flex items-center justify-center shadow-inner">
+                <svg id="final-kunafa-svg" viewBox="0 0 320 175" class="w-full max-w-[360px] h-[185px] sm:h-[210px] overflow-visible drop-shadow-md">
+                  <defs>
+                    <radialGradient id="finalPlateSurface" cx="50%" cy="40%" r="55%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="75%" stop-color="#F5F5F5"/>
+                      <stop offset="100%" stop-color="#CFD8DC"/>
+                    </radialGradient>
+                    <linearGradient id="finalMilkChoco" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6D4C41"/>
+                      <stop offset="55%" stop-color="#4E342E"/>
+                      <stop offset="100%" stop-color="#3E2723"/>
+                    </linearGradient>
+                    <linearGradient id="finalKataifiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFB74D"/>
+                      <stop offset="55%" stop-color="#E6A82E"/>
+                      <stop offset="100%" stop-color="#BF7A1A"/>
+                    </linearGradient>
+                    <linearGradient id="finalPistachioCream" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8BC34A"/>
+                      <stop offset="50%" stop-color="#9CCC65"/>
+                      <stop offset="100%" stop-color="#7CB342"/>
+                    </linearGradient>
+                  </defs>
+
+                  <ellipse cx="160" cy="148" rx="126" ry="20" fill="#B0BEC5" />
+                  <ellipse cx="160" cy="145" rx="120" ry="17" fill="url(#finalPlateSurface)" stroke="#ECEFF1" stroke-width="1.5"/>
+                  <ellipse cx="160" cy="145" rx="102" ry="13" fill="none" stroke="#E6A82E" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+                  <!-- Bahan 1: Piring & Lapisan Cokelat Dasar -->
+                  <g id="final-layer-1" class="hidden">
+                    <path d="M68 112 Q68 144 160 144 Q252 144 252 112 L243 100 L77 100 Z" fill="url(#finalMilkChoco)" stroke="#3E2723" stroke-width="1.8"/>
+                    <ellipse cx="160" cy="100" rx="83" ry="12" fill="#5D4037"/>
+                  </g>
+
+                  <!-- Bahan 2: Kunafa Panggang Renyah -->
+                  <g id="final-layer-2" class="hidden">
+                    <rect x="82" y="83" width="156" height="22" rx="9" fill="url(#finalKataifiGold)" stroke="#B26A00" stroke-width="1.4"/>
+                    <g stroke="#FFF8E1" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+                      <path d="M90 89 Q108 84 126 90 T162 89 T198 90 T230 89"/>
+                      <path d="M90 97 Q110 101 130 96 T170 98 T210 96 T230 97"/>
+                    </g>
+                  </g>
+
+                  <!-- Bahan 3: Krim Pistachio Lumer -->
+                  <g id="final-layer-3" class="hidden">
+                    <path d="M80 81 Q160 70 240 81 L238 90 Q222 100 210 90 Q192 102 176 90 Q160 103 144 90 Q126 101 110 90 Q94 99 80 89 Z" fill="url(#finalPistachioCream)" stroke="#558B2F" stroke-width="1.4"/>
+                    <path d="M112 90 Q112 107 117 107 Q122 107 122 90 Z" fill="#8BC34A"/>
+                    <path d="M202 90 Q202 110 208 110 Q214 110 214 90 Z" fill="#8BC34A"/>
+                  </g>
+
+                  <!-- Bahan 4: Cokelat Penutup -->
+                  <g id="final-layer-4" class="hidden">
+                    <path d="M76 80 Q76 56 160 56 Q244 56 244 80 Q244 87 160 87 Q76 87 76 80 Z" fill="url(#finalMilkChoco)" stroke="#3E2723" stroke-width="1.8"/>
+                    <path d="M98 69 Q128 61 158 69 T222 68" stroke="#9CCC65" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <path d="M104 75 Q136 68 168 75 T216 74" stroke="#FFD54F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Bahan 5: Taburan Pistachio & Daun Emas -->
+                  <g id="final-layer-5" class="hidden">
+                    <ellipse cx="128" cy="62" rx="5.5" ry="3.2" fill="#7CB342" stroke="#33691E" stroke-width="0.9"/>
+                    <ellipse cx="148" cy="58" rx="6" ry="3.5" fill="#9CCC65" stroke="#33691E" stroke-width="0.9"/>
+                    <ellipse cx="172" cy="59" rx="6" ry="3.2" fill="#7CB342" stroke="#33691E" stroke-width="0.9"/>
+                    <ellipse cx="192" cy="63" rx="5" ry="3" fill="#AED581" stroke="#33691E" stroke-width="0.9"/>
+                    <polygon points="157,54 165,52 167,58 159,60" fill="#FFD54F" stroke="#F57F17" stroke-width="0.7"/>
+                    <polygon points="135,57 141,55 142,60 136,61" fill="#FFE082" stroke="#F57F17" stroke-width="0.7"/>
+                    <polygon points="179,56 185,55 186,60 180,61" fill="#FFD54F" stroke="#F57F17" stroke-width="0.7"/>
+                  </g>
+
+                  <!-- Bahan 6: Potongan Belah Tengah -->
+                  <g id="final-layer-6" class="hidden">
+                    <polygon points="147,56 173,56 170,142 150,142" fill="#2C1810"/>
+                    <rect x="151" y="70" width="18" height="18" rx="2.5" fill="#9CCC65"/>
+                    <rect x="151" y="88" width="18" height="16" rx="2.5" fill="#E6A82E"/>
+                    <path d="M153 87 Q147 118 145 142 Q160 147 175 142 Q173 116 171 87 Z" fill="#8BC34A" opacity="0.9"/>
+                  </g>
+
+                  <!-- Bahan 7: Kemasan Dubai Kunafa Siap Saji -->
+                  <g id="final-layer-7" class="hidden">
+                    <path d="M254 118 L282 118 L279 141 Q268 145 257 141 Z" fill="#FFD54F" stroke="#B26A00" stroke-width="1.4"/>
+                    <path d="M281 123 Q290 123 290 130 Q290 137 279 137" fill="none" stroke="#B26A00" stroke-width="1.8"/>
+                    <rect x="92" y="156" width="136" height="18" rx="9" fill="#2C1810" stroke="#FFD54F" stroke-width="1.2"/>
+                    <text x="160" y="168" text-anchor="middle" fill="#FFD54F" font-size="9" font-weight="bold" font-family="Fredoka, sans-serif">DUBAI KUNAFA</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="md:col-span-6 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#5C3A21]">
+                  Daftar Bahan (Terpasang vs Belum Terpasang)
+                </div>
+                <div id="final-ingredients-checklist" class="space-y-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Skor & Capaian -->
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-[#FFF8E1] border border-[#FFE082] rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-[#8D6E63]">Total Skor</span>
+              <div id="ref-score" class="text-3xl font-extrabold text-[#2C1810] mt-1">0</div>
+              <span id="ref-layers" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#FFD54F] text-[#2C1810] text-xs font-bold">
+                0 / 7 Bahan
+              </span>
+            </div>
+
+            <div class="bg-[#F1F8E9] border border-[#C5E1A5] rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-[#558B2F]">Jawaban Benar</span>
+              <div id="ref-correct-summary" class="text-3xl font-extrabold text-[#33691E] mt-1">0 / 7</div>
+              <span id="ref-accuracy-text" class="text-xs text-stone-600 font-semibold">Akurasi 0%</span>
+            </div>
+
+            <div class="bg-[#EFEBE9] border border-[#D7CCC8] rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-[#5C3A21]">Status Chef</span>
+              <div id="ref-rank" class="text-lg font-extrabold text-[#2C1810] mt-2">Pastry Apprentice</div>
+              <span class="text-xs text-stone-600">Dubai Pistachio Kunafa</span>
+            </div>
+          </div>
+
+          <!-- Akurasi per Kategori -->
+          <div class="bg-[#FDF8F0] p-5 rounded-2xl border border-[#E6D5B8]">
+            <h3 class="font-bold text-base sm:text-lg text-[#2C1810] mb-3">
+              📊 Akurasi per Kategori Peluang Majemuk
+            </h3>
+            <div id="ref-category-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Pertanyaan Refleksi Diri Interaktif -->
+          <div class="space-y-4">
+            <h3 class="font-bold text-lg sm:text-xl text-[#2C1810]">
+              ✍️ Pertanyaan Refleksi Diri
+            </h3>
+
+            <div class="grid sm:grid-cols-2 gap-3.5 bg-[#F9FBE7] p-4 rounded-2xl border border-[#DCE775]">
+              <div>
+                <label for="ref-name" class="block text-xs font-bold text-[#33691E] uppercase mb-1">Nama Siswa</label>
+                <input type="text" id="ref-name" placeholder="Tulis namamu..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C5E1A5] text-sm focus:outline-none focus:ring-2 focus:ring-[#7CB342]" />
+              </div>
+              <div>
+                <label for="ref-class" class="block text-xs font-bold text-[#33691E] uppercase mb-1">Kelas</label>
+                <input type="text" id="ref-class" placeholder="Contoh: XII IPA 1 / XI RPL" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C5E1A5] text-sm focus:outline-none focus:ring-2 focus:ring-[#7CB342]" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#E6D5B8] bg-white space-y-2">
+              <label for="ref-ans-1" class="block text-sm font-bold text-[#2C1810]">
+                1. Bagian peluang majemuk mana yang paling mudah dan paling menantang bagimu?
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-target="ref-ans-1" data-snippet="Paling mudah: Saling Lepas & Saling Bebas. " class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#F1F8E9] hover:bg-[#DCEDC8] text-[#33691E] border border-[#C5E1A5] cursor-pointer">+ Saling Lepas & Bebas mudah</button>
+                <button type="button" data-target="ref-ans-1" data-snippet="Paling menantang: Kejadian Bersyarat. " class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#FFF3E0] hover:bg-[#FFE0B2] text-[#E65100] border border-[#FFCC80] cursor-pointer">+ Kejadian Bersyarat menantang</button>
+                <button type="button" data-target="ref-ans-1" data-snippet="Perlu ketelitian mencari irisan pada Tidak Saling Lepas. " class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#EFEBE9] hover:bg-[#D7CCC8] text-[#4E342E] border border-[#BCAAA4] cursor-pointer">+ Irisan Tidak Saling Lepas</button>
+              </div>
+              <textarea id="ref-ans-1" rows="2" placeholder="Tuliskan jawabanmu..." class="w-full p-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E6A82E]"></textarea>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#E6D5B8] bg-white space-y-2">
+              <label for="ref-ans-2" class="block text-sm font-bold text-[#2C1810]">
+                2. Bagaimana cara membedakan kapan harus menjumlahkan dan kapan harus mengalikan peluang?
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-target="ref-ans-2" data-snippet="Kata 'ATAU' (pilihan gabungan) menggunakan penjumlahan (+). " class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#F1F8E9] hover:bg-[#DCEDC8] text-[#33691E] border border-[#C5E1A5] cursor-pointer">+ 'ATAU' = Jumlah (+)</button>
+                <button type="button" data-target="ref-ans-2" data-snippet="Kata 'DAN' (kejadian berurutan/bersamaan) menggunakan perkalian (×). " class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#FFF8E1] hover:bg-[#FFECB3] text-[#8D6E63] border border-[#FFE082] cursor-pointer">+ 'DAN' = Kali (×)</button>
+              </div>
+              <textarea id="ref-ans-2" rows="2" placeholder="Tuliskan cara membedakannya..." class="w-full p-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E6A82E]"></textarea>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#E6D5B8] bg-white space-y-2">
+              <label for="ref-ans-3" class="block text-sm font-bold text-[#2C1810]">
+                3. Berikan satu contoh situasi nyata di sekitarmu yang melibatkan peluang majemuk!
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-target="ref-ans-3" data-snippet="Contoh: Peluang hujan sore hari DAN kemacetan saat pulang sekolah." class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#E3F2FD] hover:bg-[#BBDEFB] text-[#1565C0] border border-[#90CAF9] cursor-pointer">+ Cuaca & lalu lintas</button>
+                <button type="button" data-target="ref-ans-3" data-snippet="Contoh: Mengambil dua permen dari toples tanpa dikembalikan." class="chip-btn text-xs px-2.5 py-1 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] text-[#AD1457] border border-[#F48FB1] cursor-pointer">+ Ambil permen tanpa kembali</button>
+              </div>
+              <textarea id="ref-ans-3" rows="2" placeholder="Tuliskan contoh nyata di sekitarmu..." class="w-full p-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E6A82E]"></textarea>
+            </div>
+          </div>
+
+          <!-- Tombol Salin, Unduh & Main Lagi -->
+          <div class="pt-3 border-t border-[#EFEBE9] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button type="button" id="btn-play-again" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#EFEBE9] hover:bg-[#D7CCC8] text-[#2C1810] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🔄</span>
+              <span>Main Lagi</span>
+            </button>
+
+            <div class="w-full sm:w-auto flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="btn-copy-summary" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#2C1810] hover:bg-[#4E342E] text-[#FFD54F] font-bold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>📋</span>
+                <span>Salin Hasil</span>
+              </button>
+              <button type="button" id="btn-download-summary" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-[#7CB342] to-[#558B2F] hover:from-[#689F38] hover:to-[#33691E] text-white font-bold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>⬇️</span>
+                <span>Unduh Ringkasan (.txt)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL BUKU RESEP & MATERI ==================== -->
+  <div id="study-modal" class="hidden fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 pointer-events-auto">
+    <div class="bg-[#FDF8F0] w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border-2 border-[#E6A82E] flex flex-col overflow-hidden relative z-[71] pointer-events-auto">
+      <div class="bg-[#2C1810] px-5 py-4 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h3 class="font-bold text-lg text-[#FFD54F]">Buku Resep & Materi Peluang Majemuk</h3>
+            <p class="text-xs text-[#E7DCCB]">Ringkasan Rumus & Contoh Soal Singkat</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-study-top" aria-label="Tutup Buku Resep" class="w-9 h-9 rounded-xl bg-[#4E342E] hover:bg-[#6D4C41] text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- 1. Saling Lepas -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E6D5B8] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#33691E]">1. Kejadian Saling Lepas</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#F1F8E9] text-[#33691E] font-bold">A &cap; B = &empty;</span>
+            </div>
+            <p class="text-xs text-stone-600">Tidak dapat terjadi bersamaan. Menggunakan aturan penjumlahan:</p>
+            <div class="bg-[#2C1810] text-[#FFD54F] p-2.5 rounded-xl text-center font-bold text-sm">
+              P(A &cup; B) = P(A) + P(B)
+            </div>
+            <div class="bg-[#FDF8F0] p-3 rounded-xl text-xs space-y-1 border border-[#EFEBE9]">
+              <p class="font-bold text-[#2C1810]">Contoh:</p>
+              <p>Lempar 1 dadu. Peluang muncul mata dadu <strong>2 ATAU 5</strong>:</p>
+              <p class="text-[#33691E] font-bold">
+                P(2 &cup; 5) = <span class="frac"><span>1</span><span>6</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>2</span><span>6</span></span> = <span class="frac"><span>1</span><span>3</span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Tidak Saling Lepas -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E6D5B8] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#E65100]">2. Kejadian Tidak Saling Lepas</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#FFF3E0] text-[#E65100] font-bold">Ada Irisan</span>
+            </div>
+            <p class="text-xs text-stone-600">Dapat terjadi bersamaan pada anggota irisan P(A &cap; B):</p>
+            <div class="bg-[#2C1810] text-[#FFD54F] p-2.5 rounded-xl text-center font-bold text-sm">
+              P(A &cup; B) = P(A) + P(B) &minus; P(A &cap; B)
+            </div>
+            <div class="bg-[#FDF8F0] p-3 rounded-xl text-xs space-y-1 border border-[#EFEBE9]">
+              <p class="font-bold text-[#2C1810]">Contoh:</p>
+              <p>Ambil 1 kartu (52 kartu). Peluang <strong>As ATAU Hati</strong>:</p>
+              <p class="text-[#E65100] font-bold">
+                P = <span class="frac"><span>4</span><span>52</span></span> + <span class="frac"><span>13</span><span>52</span></span> &minus; <span class="frac"><span>1</span><span>52</span></span> = <span class="frac"><span>16</span><span>52</span></span> = <span class="frac"><span>4</span><span>13</span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Saling Bebas -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E6D5B8] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#1565C0]">3. Kejadian Saling Bebas</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#E3F2FD] text-[#1565C0] font-bold">Tidak Memengaruhi</span>
+            </div>
+            <p class="text-xs text-stone-600">Peluang kejadian satu tidak mengubah peluang kejadian lainnya:</p>
+            <div class="bg-[#2C1810] text-[#9CCC65] p-2.5 rounded-xl text-center font-bold text-sm">
+              P(A &cap; B) = P(A) &times; P(B)
+            </div>
+            <div class="bg-[#FDF8F0] p-3 rounded-xl text-xs space-y-1 border border-[#EFEBE9]">
+              <p class="font-bold text-[#2C1810]">Contoh:</p>
+              <p>Lempar 1 koin &amp; 1 dadu. Peluang <strong>Angka DAN dadu 6</strong>:</p>
+              <p class="text-[#1565C0] font-bold">
+                P = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>1</span><span>12</span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Kejadian Bersyarat -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E6D5B8] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#6A1B9A]">4. Kejadian Bersyarat</h4>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#F3E5F5] text-[#6A1B9A] font-bold">Bersyarat B</span>
+            </div>
+            <p class="text-xs text-stone-600">Peluang kejadian A jika diketahui kejadian B sudah terjadi:</p>
+            <div class="bg-[#2C1810] text-[#9CCC65] p-2.5 rounded-xl text-center font-bold text-sm">
+              P(A | B) = <span class="frac"><span>P(A &cap; B)</span><span>P(B)</span></span>
+            </div>
+            <div class="bg-[#FDF8F0] p-3 rounded-xl text-xs space-y-1 border border-[#EFEBE9]">
+              <p class="font-bold text-[#2C1810]">Contoh:</p>
+              <p>Kotak berisi 3 pistachio &amp; 2 almond. Ambil 2 <strong>tanpa kembali</strong>, keduanya pistachio:</p>
+              <p class="text-[#6A1B9A] font-bold">
+                P = <span class="frac"><span>3</span><span>5</span></span> &times; <span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>6</span><span>20</span></span> = <span class="frac"><span>3</span><span>10</span></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-white border-t border-[#E6D5B8] flex justify-end shrink-0">
+        <button type="button" id="btn-close-study-bottom" class="px-6 py-2.5 rounded-xl bg-[#7CB342] hover:bg-[#689F38] text-white font-bold text-sm cursor-pointer">
+          Kembali
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI / HABIS NYAWA ==================== -->
+  <div id="dialog-modal" class="hidden fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 pointer-events-auto">
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border-2 border-[#E6D5B8] text-center space-y-4 relative z-[71] pointer-events-auto">
+      <div id="dialog-icon" class="text-4xl">💔</div>
+      <h3 id="dialog-title" class="text-xl font-bold text-[#2C1810]">Konfirmasi</h3>
+      <p id="dialog-message" class="text-sm text-stone-600 leading-relaxed"></p>
+      <div id="dialog-actions" class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[90] transform translate-y-20 opacity-0 transition-all duration-300 bg-[#2C1810] text-[#FFD54F] px-4 py-3 rounded-2xl shadow-xl border border-[#E6A82E] text-sm font-semibold flex items-center gap-2 pointer-events-none">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Siap</span>
+  </div>
+
+  <script>
+    // =============================================================
+    // 1. EFEK SUARA SEDERHANA (WEB AUDIO API)
+    // =============================================================
+    let soundOn = true;
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTone(kind) {
+      if (!soundOn) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        const beep = (freq, startOffset, dur, type = 'sine', vol = 0.12) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(vol, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur);
+        };
+
+        if (kind === 'click') {
+          beep(560, 0, 0.07, 'sine', 0.1);
+        } else if (kind === 'correct') {
+          beep(523.25, 0, 0.14, 'triangle', 0.15);
+          beep(659.25, 0.1, 0.14, 'triangle', 0.15);
+          beep(783.99, 0.2, 0.22, 'triangle', 0.15);
+        } else if (kind === 'wrong') {
+          beep(230, 0, 0.16, 'sawtooth', 0.12);
+          beep(175, 0.14, 0.2, 'sawtooth', 0.12);
+        } else if (kind === 'pour') {
+          beep(340, 0, 0.18, 'triangle', 0.12);
+          beep(440, 0.16, 0.22, 'triangle', 0.12);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById('btn-audio-header');
+      if (btn) btn.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playTone('click');
+      showToast(soundOn ? 'Suara aktif' : 'Suara dimatikan', soundOn ? '🔊' : '🔇');
+    }
+
+    // =============================================================
+    // 2. DATA 7 TAHAP KUNAFA & 7 SOAL PELUANG MAJEMUK
+    // =============================================================
+    const STAGES = [
+      {
+        id: 1,
+        title: "TAHAP 1: PIRING & LAPISAN COKELAT DASAR",
+        ingredientName: "Piring & Lapisan Cokelat Dasar",
+        shortLabel: "1. Cokelat Dasar",
+        unitCode: "UNIT-01",
+        layerId: "layer-1",
+        finalLayerId: "final-layer-1",
+        streamColor: "linear-gradient(to bottom, #6D4C41, #3E2723)"
+      },
+      {
+        id: 2,
+        title: "TAHAP 2: KUNAFA PANGGANG RENYAH",
+        ingredientName: "Kunafa Panggang Renyah",
+        shortLabel: "2. Kunafa Renyah",
+        unitCode: "UNIT-02",
+        layerId: "layer-2",
+        finalLayerId: "final-layer-2",
+        streamColor: "linear-gradient(to bottom, #FFD54F, #E6A82E)"
+      },
+      {
+        id: 3,
+        title: "TAHAP 3: KRIM PISTACHIO LUMER",
+        ingredientName: "Krim Pistachio Lumer",
+        shortLabel: "3. Krim Pistachio",
+        unitCode: "UNIT-03",
+        layerId: "layer-3",
+        finalLayerId: "final-layer-3",
+        streamColor: "linear-gradient(to bottom, #9CCC65, #689F38)"
+      },
+      {
+        id: 4,
+        title: "TAHAP 4: COKELAT PENUTUP",
+        ingredientName: "Cokelat Penutup",
+        shortLabel: "4. Cokelat Penutup",
+        unitCode: "UNIT-04",
+        layerId: "layer-4",
+        finalLayerId: "final-layer-4",
+        streamColor: "linear-gradient(to bottom, #5D4037, #3E2723)"
+      },
+      {
+        id: 5,
+        title: "TAHAP 5: TABURAN PISTACHIO & DAUN EMAS",
+        ingredientName: "Taburan Pistachio & Daun Emas",
+        shortLabel: "5. Pistachio & Emas",
+        unitCode: "UNIT-05",
+        layerId: "layer-5",
+        finalLayerId: "final-layer-5",
+        streamColor: "linear-gradient(to bottom, #9CCC65, #FFD54F)"
+      },
+      {
+        id: 6,
+        title: "TAHAP 6: POTONGAN BELAH TENGAH",
+        ingredientName: "Potongan Belah Tengah",
+        shortLabel: "6. Belah Tengah",
+        unitCode: "UNIT-06",
+        layerId: "layer-6",
+        finalLayerId: "final-layer-6",
+        streamColor: "linear-gradient(to bottom, #FFD54F, #FFA000)"
+      },
+      {
+        id: 7,
+        title: "TAHAP 7: KEMASAN DUBAI KUNAFA SIAP SAJI",
+        ingredientName: "Kemasan Dubai Kunafa Siap Saji",
+        shortLabel: "7. Kemasan Siap Saji",
+        unitCode: "UNIT-07",
+        layerId: "layer-7",
+        finalLayerId: "final-layer-7",
+        streamColor: "linear-gradient(to bottom, #FFD54F, #9CCC65)"
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        category: "Saling Lepas",
+        context: "🎲 Konteks: Dadu",
+        prompt: "Sebuah dadu bermata 6 dilambungkan sekali. Berapakah peluang muncul mata dadu <strong>kurang dari 3</strong> ATAU mata dadu <strong>6</strong>?",
+        options: [
+          { key: "A", html: `<span class="frac"><span>1</span><span>2</span></span>` },
+          { key: "B", html: `<span class="frac"><span>1</span><span>3</span></span>` },
+          { key: "C", html: `<span class="frac"><span>2</span><span>3</span></span>` },
+          { key: "D", html: `<span class="frac"><span>1</span><span>6</span></span>` }
+        ],
+        correct: "A",
+        steps: [
+          "Kejadian A (&lt; 3) = {1, 2} &rarr; P(A) = <span class=\"frac\"><span>2</span><span>6</span></span>. Kejadian B (6) = {6} &rarr; P(B) = <span class=\"frac\"><span>1</span><span>6</span></span>.",
+          "Karena tidak ada anggota yang sama (saling lepas), gunakan P(A &cup; B) = P(A) + P(B).",
+          "Hasilnya: <span class=\"frac\"><span>2</span><span>6</span></span> + <span class=\"frac\"><span>1</span><span>6</span></span> = <span class=\"frac\"><span>3</span><span>6</span></span> = <strong><span class=\"frac\"><span>1</span><span>2</span></span></strong>."
+        ]
+      },
+      {
+        category: "Saling Bebas",
+        context: "🪙 Konteks: Koin & Dadu",
+        prompt: "Satu koin dan satu dadu dilempar bersamaan. Berapakah peluang muncul sisi <strong>Angka</strong> pada koin DAN mata dadu <strong>genap</strong>?",
+        options: [
+          { key: "A", html: `<span class="frac"><span>1</span><span>2</span></span>` },
+          { key: "B", html: `<span class="frac"><span>1</span><span>4</span></span>` },
+          { key: "C", html: `<span class="frac"><span>1</span><span>3</span></span>` },
+          { key: "D", html: `<span class="frac"><span>1</span><span>6</span></span>` }
+        ],
+        correct: "B",
+        steps: [
+          "Koin dan dadu saling bebas. P(Angka) = <span class=\"frac\"><span>1</span><span>2</span></span> dan P(Genap) = <span class=\"frac\"><span>3</span><span>6</span></span> = <span class=\"frac\"><span>1</span><span>2</span></span>.",
+          "Kata hubung 'DAN' pada kejadian saling bebas menggunakan P(A &cap; B) = P(A) &times; P(B).",
+          "Hasilnya: <span class=\"frac\"><span>1</span><span>2</span></span> &times; <span class=\"frac\"><span>1</span><span>2</span></span> = <strong><span class=\"frac\"><span>1</span><span>4</span></span></strong>."
+        ]
+      },
+      {
+        category: "Tidak Saling Lepas",
+        context: "🃏 Konteks: Kartu Remi",
+        prompt: "Dari satu set kartu remi (52 kartu), diambil satu kartu secara acak. Berapakah peluang terambil kartu <strong>As</strong> ATAU kartu berwarna <strong>Merah</strong>?",
+        options: [
+          { key: "A", html: `<span class="frac"><span>17</span><span>52</span></span>` },
+          { key: "B", html: `<span class="frac"><span>4</span><span>13</span></span>` },
+          { key: "C", html: `<span class="frac"><span>1</span><span>2</span></span>` },
+          { key: "D", html: `<span class="frac"><span>9</span><span>26</span></span>` }
+        ],
+        correct: "B",
+        steps: [
+          "Ada 4 kartu As, 26 kartu Merah, dan <strong>2 kartu As Merah</strong> (irisan).",
+          "Rumus tidak saling lepas: P(As &cup; Merah) = P(As) + P(Merah) &minus; P(As &cap; Merah).",
+          "Hitung: <span class=\"frac\"><span>4</span><span>52</span></span> + <span class=\"frac\"><span>26</span><span>52</span></span> &minus; <span class=\"frac\"><span>2</span><span>52</span></span> = <span class=\"frac\"><span>28</span><span>52</span></span> = <strong><span class=\"frac\"><span>4</span><span>13</span></span></strong>."
+        ]
+      },
+      {
+        category: "Tidak Saling Lepas",
+        context: "🎟️ Konteks: Nomor Undian",
+        prompt: "Sebuah kotak berisi kupon bernomor <strong>1 sampai 12</strong>. Jika diambil satu kupon, berapakah peluang terambil nomor <strong>kelipatan 2</strong> ATAU <strong>kelipatan 3</strong>?",
+        options: [
+          { key: "A", html: `<span class="frac"><span>5</span><span>6</span></span>` },
+          { key: "B", html: `<span class="frac"><span>3</span><span>4</span></span>` },
+          { key: "C", html: `<span class="frac"><span>2</span><span>3</span></span>` },
+          { key: "D", html: `<span class="frac"><span>7</span><span>12</span></span>` }
+        ],
+        correct: "C",
+        steps: [
+          "Kelipatan 2 = {2, 4, <strong>6</strong>, 8, 10, <strong>12</strong>} (6 kupon); Kelipatan 3 = {3, <strong>6</strong>, 9, <strong>12</strong>} (4 kupon); Irisan = {6, 12} (2 kupon).",
+          "P(A &cup; B) = <span class=\"frac\"><span>6</span><span>12</span></span> + <span class=\"frac\"><span>4</span><span>12</span></span> &minus; <span class=\"frac\"><span>2</span><span>12</span></span> = <span class=\"frac\"><span>8</span><span>12</span></span>.",
+          "Sederhanakan menjadi <strong><span class=\"frac\"><span>2</span><span>3</span></span></strong>."
+        ]
+      },
+      {
+        category: "Bersyarat",
+        context: "🥣 Konteks: Stoples Kacang",
+        prompt: "Stoples berisi <strong>4 kacang pistachio</strong> dan <strong>2 kacang mete</strong>. Diambil 2 kacang satu per satu <strong>tanpa dikembalikan</strong>. Peluang keduanya pistachio adalah...",
+        options: [
+          { key: "A", html: `<span class="frac"><span>4</span><span>9</span></span>` },
+          { key: "B", html: `<span class="frac"><span>2</span><span>5</span></span>` },
+          { key: "C", html: `<span class="frac"><span>1</span><span>3</span></span>` },
+          { key: "D", html: `<span class="frac"><span>1</span><span>6</span></span>` }
+        ],
+        correct: "B",
+        steps: [
+          "Ambil pertama pistachio: <span class=\"frac\"><span>4</span><span>6</span></span>. Karena tidak dikembalikan, tersisa 3 pistachio dari 5 kacang.",
+          "Ambil kedua pistachio (bersyarat): <span class=\"frac\"><span>3</span><span>5</span></span>.",
+          "Kalikan: <span class=\"frac\"><span>4</span><span>6</span></span> &times; <span class=\"frac\"><span>3</span><span>5</span></span> = <span class=\"frac\"><span>12</span><span>30</span></span> = <strong><span class=\"frac\"><span>2</span><span>5</span></span></strong>."
+        ]
+      },
+      {
+        category: "Saling Bebas",
+        context: "🌦️ Konteks: Cuaca & Pengiriman",
+        prompt: "Peluang hujan sore ini adalah <strong>0,2</strong> dan peluang pesanan tiba tepat waktu adalah <strong>0,9</strong>. Jika saling bebas, berapa peluang <strong>tidak hujan DAN tiba tepat waktu</strong>?",
+        options: [
+          { key: "A", html: `0,18` },
+          { key: "B", html: `0,72` },
+          { key: "C", html: `0,80` },
+          { key: "D", html: `0,10` }
+        ],
+        correct: "B",
+        steps: [
+          "Peluang tidak hujan = 1 &minus; 0,2 = <strong>0,8</strong>.",
+          "Karena saling bebas ('DAN'), kalikan: 0,8 &times; 0,9.",
+          "Hasilnya adalah <strong>0,72</strong>."
+        ]
+      },
+      {
+        category: "Bersyarat",
+        context: "🎓 Konteks: Evaluasi Praktik",
+        prompt: "Peluang peserta lulus tes praktik adalah <strong>0,8</strong>, dan peluang lulus praktik <strong>DAN</strong> teori sekaligus adalah <strong>0,6</strong>. Jika peserta sudah lulus praktik, peluang lulus teori adalah...",
+        options: [
+          { key: "A", html: `0,48` },
+          { key: "B", html: `0,60` },
+          { key: "C", html: `0,75` },
+          { key: "D", html: `0,80` }
+        ],
+        correct: "C",
+        steps: [
+          "Gunakan rumus peluang bersyarat: P(T | P) = <span class=\"frac\"><span>P(T &cap; P)</span><span>P(P)</span></span>.",
+          "Substitusikan nilai: <span class=\"frac\"><span>0,6</span><span>0,8</span></span> = <span class=\"frac\"><span>6</span><span>8</span></span>.",
+          "Sederhanakan: <span class=\"frac\"><span>3</span><span>4</span></span> = <strong>0,75</strong>."
+        ]
+      }
+    ];
+
+    // =============================================================
+    // 3. STATE & PENGELOLA TIMER TERPUSAT
+    // =============================================================
+    let state = {
+      stageIndex: 0,
+      layersDone: 0,
+      lives: 3,
+      score: 0,
+      streak: 0,
+      answered: false,
+      answeredCorrect: Array(7).fill(false),
+      stageStatus: Array(7).fill(null),
+      catStats: {
+        "Saling Lepas": { correct: 0, total: 0 },
+        "Tidak Saling Lepas": { correct: 0, total: 0 },
+        "Saling Bebas": { correct: 0, total: 0 },
+        "Bersyarat": { correct: 0, total: 0 }
+      }
+    };
+
+    const timers = new Set();
+
+    function runLater(fn, ms) {
+      const id = setTimeout(() => {
+        timers.delete(id);
+        try {
+          fn();
+        } catch (err) {
+          setBeltMoving(false, "⚙️ Siap di Stasiun");
+        }
+      }, ms);
+      timers.add(id);
+      return id;
+    }
+
+    function clearTimers() {
+      timers.forEach(id => clearTimeout(id));
+      timers.clear();
+      setBeltMoving(false, "⚙️ Siap di Stasiun");
+
+      const stream = document.getElementById("pour-stream");
+      const btnNext = document.getElementById("btn-next-stage");
+      if (stream) stream.classList.add("hidden");
+      if (btnNext) {
+        btnNext.disabled = false;
+        btnNext.classList.remove("opacity-50");
+      }
+    }
+
+    // =============================================================
+    // 4. NAVIGASI LAYAR & MODAL
+    // =============================================================
+    function setScreen(screenId) {
+      ["screen-intro", "screen-game", "screen-reflection"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openStudyModal() {
+      playTone("click");
+      const m = document.getElementById("study-modal");
+      if (m) m.classList.remove("hidden");
+    }
+
+    function closeStudyModal() {
+      playTone("click");
+      const m = document.getElementById("study-modal");
+      if (m) m.classList.add("hidden");
+    }
+
+    function openQuestionOverlay() {
+      const banner = document.getElementById("stage-info-banner");
+      if (banner) banner.classList.add("hidden");
+
+      const overlay = document.getElementById("question-overlay");
+      const card = document.getElementById("question-card");
+      const reopenBtn = document.getElementById("btn-reopen-question");
+      if (overlay && card) {
+        overlay.classList.remove("hidden");
+        card.classList.remove("overlay-pop");
+        void card.offsetWidth;
+        card.classList.add("overlay-pop");
+      }
+      if (reopenBtn) reopenBtn.classList.add("hidden");
+    }
+
+    function closeQuestionOverlay() {
+      const overlay = document.getElementById("question-overlay");
+      if (overlay) overlay.classList.add("hidden");
+    }
+
+    function triggerStageQuestion() {
+      playTone("click");
+      clearTimers();
+      renderQuestion();
+      openQuestionOverlay();
+    }
+
+    function skipCurrentStage() {
+      playTone("click");
+      clearTimers();
+      state.answeredCorrect[state.stageIndex] = false;
+      state.stageStatus[state.stageIndex] = "err";
+      state.layersDone = state.answeredCorrect.filter(Boolean).length;
+      state.streak = 0;
+      const layerEl = document.getElementById(STAGES[state.stageIndex].layerId);
+      if (layerEl) layerEl.classList.add("hidden");
+      updateHud();
+
+      if (state.stageIndex >= QUESTIONS.length - 1) {
+        openReflection();
+      } else {
+        moveBeltToNextStage();
+      }
+    }
+
+    function peekPlateAtStage() {
+      playTone("click");
+      closeQuestionOverlay();
+      const reopenBtn = document.getElementById("btn-reopen-question");
+      if (reopenBtn) reopenBtn.classList.remove("hidden");
+      showToast("Piring terlihat. Klik 'Buka Soal' untuk menjawab.", "👁️");
+    }
+
+    function reopenQuestion() {
+      playTone("click");
+      openQuestionOverlay();
+    }
+
+    function showDialog(icon, title, message, actions) {
+      document.getElementById("dialog-icon").textContent = icon;
+      document.getElementById("dialog-title").textContent = title;
+      document.getElementById("dialog-message").textContent = message;
+
+      const wrap = document.getElementById("dialog-actions");
+      wrap.innerHTML = "";
+      actions.forEach(act => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = act.label;
+        btn.className = act.primary
+          ? "px-5 py-2.5 rounded-xl bg-[#7CB342] hover:bg-[#689F38] text-white font-bold text-sm cursor-pointer"
+          : "px-5 py-2.5 rounded-xl bg-[#EFEBE9] hover:bg-[#D7CCC8] text-[#2C1810] font-bold text-sm cursor-pointer";
+        btn.addEventListener("click", act.onClick);
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById("dialog-modal").classList.remove("hidden");
+    }
+
+    function closeDialog() {
+      document.getElementById("dialog-modal").classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2400);
+    }
+
+    // =============================================================
+    // 5. VISUAL CONVEYOR, TAHAP & SOAL
+    // =============================================================
+    function setBeltMoving(moving, statusText) {
+      const belt = document.getElementById("conveyor-belt");
+      const gears = document.querySelectorAll(".factory-gear");
+      const label = document.getElementById("belt-status-text");
+
+      if (belt) belt.classList.toggle("belt-moving", moving);
+      gears.forEach(g => g.classList.toggle("gear-paused", !moving));
+      if (label && statusText) label.textContent = statusText;
+    }
+
+    function updateHud() {
+      const st = STAGES[state.stageIndex] || STAGES[0];
+      document.getElementById("lives-display").textContent =
+        "❤️".repeat(Math.max(0, state.lives)) + "🖤".repeat(Math.max(0, 3 - state.lives));
+
+      document.getElementById("station-progress-label").textContent = `Tahap ${state.stageIndex + 1} / 7`;
+      document.getElementById("layers-count-label").textContent = `${state.layersDone} / 7 Bahan`;
+      document.getElementById("progress-bar").style.width = `${Math.round((state.layersDone / 7) * 100)}%`;
+
+      document.getElementById("streak-display").textContent = `🔥 ${state.streak}x`;
+      document.getElementById("score-display").textContent = state.score;
+
+      document.getElementById("machine-title").textContent = `Stasiun ${st.id}: ${st.ingredientName}`;
+      document.getElementById("nozzle-code").textContent = st.unitCode;
+
+      renderStagePills();
+    }
+
+    function renderStagePills() {
+      const wrap = document.getElementById("station-pills");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+
+      STAGES.forEach((st, idx) => {
+        const res = state.stageStatus[idx];
+        let cls = "bg-[#FDF8F0] text-[#2C1810] border-[#E6D5B8] hover:border-[#E6A82E]";
+        let prefix = "";
+        if (res === "ok") {
+          cls = "bg-[#F1F8E9] text-[#2E7D32] border-[#7CB342] hover:border-[#558B2F]";
+          prefix = "✓ ";
+        } else if (res === "err") {
+          cls = "bg-[#FFEBEE] text-[#B71C1C] border-[#EF9A9A] hover:border-[#E53935]";
+          prefix = "✕ ";
+        } else if (idx === state.stageIndex) {
+          cls = "bg-[#FFF8E1] text-[#2C1810] border-[#E6A82E] ring-2 ring-[#FFD54F]";
+          prefix = "▶ ";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `text-left text-xs px-3 py-2 rounded-xl font-bold border transition cursor-pointer ${cls}`;
+        btn.textContent = `${prefix}${st.shortLabel}`;
+        btn.addEventListener("click", () => {
+          playTone("click");
+          beginStage(idx, idx !== state.stageIndex);
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function beginStage(idx, slideFromLeft = true) {
+      clearTimers();
+      closeQuestionOverlay();
+      state.stageIndex = idx;
+      state.answered = false;
+      updateHud();
+
+      const st = STAGES[idx];
+      const carriage = document.getElementById("kunafa-carriage");
+      const banner = document.getElementById("stage-info-banner");
+      const lamp = document.getElementById("machine-lamp");
+
+      if (banner) banner.classList.add("hidden");
+      if (lamp) lamp.className = "w-3.5 h-3.5 rounded-full bg-[#FFB300] border-2 border-white";
+
+      // Piring meluncur ke posisi stasiun di atas conveyor belt
+      if (carriage) {
+        if (slideFromLeft) {
+          setBeltMoving(true, "⚙️ Piring Meluncur ke Stasiun...");
+          carriage.style.transition = "none";
+          carriage.style.transform = "translateX(-260px)";
+          void carriage.offsetWidth;
+          carriage.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
+          carriage.style.transform = "translateX(0px)";
+        } else {
+          carriage.style.transition = "transform 0.45s ease-out";
+          carriage.style.transform = "translateX(0px)";
+        }
+      }
+
+      // Tampilkan nama tahap besar saja (tanpa teks keterangan tambahan di bawahnya), lalu soal hanya muncul jika dipencet
+      const slideWait = slideFromLeft ? 900 : 120;
+      runLater(() => {
+        setBeltMoving(false, "⚙️ Siap di Stasiun");
+        if (banner) {
+          document.getElementById("stage-info-title").textContent = st.title;
+          banner.classList.remove("hidden", "overlay-pop");
+          void banner.offsetWidth;
+          banner.classList.add("overlay-pop");
+        }
+      }, slideWait);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.stageIndex];
+      const st = STAGES[state.stageIndex];
+      state.answered = false;
+
+      document.getElementById("q-stage-badge").textContent = `Tahap ${st.id} / 7`;
+      document.getElementById("q-category-badge").textContent = q.category;
+      document.getElementById("q-context-badge").innerHTML = q.context;
+      document.getElementById("q-prompt").innerHTML = q.prompt;
+
+      const fb = document.getElementById("feedback-box");
+      fb.classList.add("hidden");
+
+      const list = document.getElementById("options-list");
+      list.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.key = opt.key;
+        btn.className = "q-opt-btn w-full text-left p-4 rounded-2xl border-2 border-[#E6D5B8] bg-[#FDF8F0] hover:bg-[#FFF8E1] hover:border-[#E6A82E] transition flex items-center gap-3 cursor-pointer active:scale-[0.99]";
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white border border-[#D7CCC8] text-[#2C1810] font-extrabold flex items-center justify-center shrink-0">
+            ${opt.key}
+          </span>
+          <span class="text-base sm:text-lg font-bold text-[#2C1810]">${opt.html}</span>
+        `;
+        btn.addEventListener("click", () => submitAnswer(opt.key));
+        list.appendChild(btn);
+      });
+    }
+
+    function submitAnswer(chosenKey) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = QUESTIONS[state.stageIndex];
+      const st = STAGES[state.stageIndex];
+      const isRight = chosenKey === q.correct;
+
+      state.catStats[q.category].total += 1;
+
+      document.querySelectorAll(".q-opt-btn").forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer", "hover:bg-[#FFF8E1]", "hover:border-[#E6A82E]");
+        const k = btn.dataset.key;
+        if (k === q.correct) {
+          btn.classList.remove("bg-[#FDF8F0]", "border-[#E6D5B8]");
+          btn.classList.add("bg-[#DCEDC8]", "border-[#558B2F]", "ring-2", "ring-[#7CB342]");
+        } else if (k === chosenKey && !isRight) {
+          btn.classList.remove("bg-[#FDF8F0]", "border-[#E6D5B8]");
+          btn.classList.add("bg-[#FFEBEE]", "border-[#C62828]");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      const fb = document.getElementById("feedback-box");
+      const icon = document.getElementById("feedback-icon");
+      const heading = document.getElementById("feedback-heading");
+      const steps = document.getElementById("feedback-steps");
+      const btnNext = document.getElementById("btn-next-stage");
+
+      fb.classList.remove("hidden", "bg-[#F1F8E9]", "border-[#7CB342]", "bg-[#FFEBEE]", "border-[#E53935]");
+      steps.innerHTML = q.steps.map(s => `<p>• ${s}</p>`).join("");
+
+      const isFinal = state.stageIndex >= QUESTIONS.length - 1;
+      document.getElementById("btn-next-label").textContent = isFinal
+        ? "Selesai & Lihat Hasil Akhir"
+        : "Lanjut ke Tahap Berikutnya";
+
+      if (isRight) {
+        playTone("correct");
+        state.catStats[q.category].correct += 1;
+        state.answeredCorrect[state.stageIndex] = true;
+        state.stageStatus[state.stageIndex] = "ok";
+        state.layersDone = state.answeredCorrect.filter(Boolean).length;
+        state.streak += 1;
+        const bonus = (state.streak - 1) * 20;
+        const pts = 100 + bonus;
+        state.score += pts;
+
+        fb.classList.add("bg-[#F1F8E9]", "border-[#7CB342]");
+        icon.textContent = "🎉";
+        heading.className = "font-bold text-base sm:text-lg text-[#33691E]";
+        heading.textContent = `Benar! +${pts} Poin ${bonus > 0 ? `(Streak +${bonus})` : ""} — Bahan terpasang!`;
+
+        if (btnNext) {
+          btnNext.disabled = true;
+          btnNext.classList.add("opacity-50");
+        }
+
+        runLater(() => {
+          playTone("pour");
+          setBeltMoving(true, "⚙️ Mesin Memasang Bahan ke Piring...");
+          const nozzle = document.getElementById("machine-nozzle");
+          const stream = document.getElementById("pour-stream");
+          const lamp = document.getElementById("machine-lamp");
+
+          if (lamp) lamp.className = "w-3.5 h-3.5 rounded-full bg-[#7CB342] border-2 border-white";
+          if (nozzle) {
+            nozzle.classList.remove("nozzle-working");
+            void nozzle.offsetWidth;
+            nozzle.classList.add("nozzle-working");
+          }
+          if (stream) {
+            stream.style.background = st.streamColor;
+            stream.classList.remove("hidden", "stream-pouring");
+            void stream.offsetWidth;
+            stream.classList.add("stream-pouring");
+          }
+
+          runLater(() => {
+            const layerEl = document.getElementById(st.layerId);
+            if (layerEl) {
+              layerEl.classList.remove("hidden", "layer-appear");
+              void layerEl.offsetWidth;
+              layerEl.classList.add("layer-appear");
+            }
+          }, 280);
+
+          runLater(() => {
+            if (stream) stream.classList.add("hidden");
+            setBeltMoving(false, "⚙️ Bahan Terpasang");
+            if (btnNext) {
+              btnNext.disabled = false;
+              btnNext.classList.remove("opacity-50");
+            }
+          }, 1250);
+        }, 220);
+      } else {
+        playTone("wrong");
+        state.answeredCorrect[state.stageIndex] = false;
+        state.stageStatus[state.stageIndex] = "err";
+        state.layersDone = state.answeredCorrect.filter(Boolean).length;
+        state.streak = 0;
+        state.lives = Math.max(0, state.lives - 1);
+
+        const layerEl = document.getElementById(st.layerId);
+        if (layerEl) layerEl.classList.add("hidden");
+
+        const lamp = document.getElementById("machine-lamp");
+        if (lamp) lamp.className = "w-3.5 h-3.5 rounded-full bg-[#E53935] border-2 border-white";
+
+        const card = document.getElementById("question-card");
+        if (card) {
+          card.classList.remove("card-shake");
+          void card.offsetWidth;
+          card.classList.add("card-shake");
+        }
+
+        fb.classList.add("bg-[#FFEBEE]", "border-[#E53935]");
+        icon.textContent = "💡";
+        heading.className = "font-bold text-base sm:text-lg text-[#B71C1C]";
+        heading.textContent = `Kurang Tepat! Jawaban benar: ${q.correct}. Bahan tahap ini belum terpasang.`;
+
+        if (state.lives <= 0) {
+          if (btnNext) {
+            btnNext.disabled = true;
+            btnNext.classList.add("opacity-50");
+          }
+          runLater(() => {
+            closeQuestionOverlay();
+            showDialog(
+              "💔",
+              "Nyawa Habis!",
+              "Semua nyawa telah habis. Kamu bisa isi ulang nyawa untuk melanjutkan atau langsung melihat hasil Dubai Pistachio Kunafa yang terbentuk.",
+              [
+                {
+                  label: "Lihat Hasil Akhir",
+                  primary: false,
+                  onClick: () => {
+                    closeDialog();
+                    openReflection();
+                  }
+                },
+                {
+                  label: "❤️ Isi Ulang Nyawa",
+                  primary: true,
+                  onClick: () => {
+                    playTone("correct");
+                    state.lives = 3;
+                    updateHud();
+                    closeDialog();
+                    if (state.stageIndex < QUESTIONS.length - 1) {
+                      moveBeltToNextStage();
+                    } else {
+                      openReflection();
+                    }
+                  }
+                }
+              ]
+            );
+          }, 1100);
+        }
+      }
+
+      updateHud();
+    }
+
+    function moveBeltToNextStage() {
+      clearTimers();
+      closeQuestionOverlay();
+
+      if (state.stageIndex >= QUESTIONS.length - 1) {
+        openReflection();
+        return;
+      }
+
+      const carriage = document.getElementById("kunafa-carriage");
+      setBeltMoving(true, "⚙️ Piring Bergerak ke Tahap Berikutnya...");
+      playTone("pour");
+
+      if (carriage) {
+        carriage.style.transition = "transform 0.8s ease-in";
+        carriage.style.transform = "translateX(360px)";
+      }
+
+      runLater(() => {
+        setBeltMoving(false, "⚙️ Siap di Stasiun");
+        beginStage(state.stageIndex + 1, true);
+      }, 850);
+    }
+
+    function handleNextStageClick() {
+      playTone("click");
+      if (state.lives <= 0) {
+        closeQuestionOverlay();
+        return;
+      }
+      moveBeltToNextStage();
+    }
+
+    function startProduction() {
+      playTone("click");
+      clearTimers();
+      closeQuestionOverlay();
+      closeStudyModal();
+      closeDialog();
+
+      state = {
+        stageIndex: 0,
+        layersDone: 0,
+        lives: 3,
+        score: 0,
+        streak: 0,
+        answered: false,
+        answeredCorrect: Array(7).fill(false),
+        stageStatus: Array(7).fill(null),
+        catStats: {
+          "Saling Lepas": { correct: 0, total: 0 },
+          "Tidak Saling Lepas": { correct: 0, total: 0 },
+          "Saling Bebas": { correct: 0, total: 0 },
+          "Bersyarat": { correct: 0, total: 0 }
+        }
+      };
+
+      STAGES.forEach(st => {
+        const el = document.getElementById(st.layerId);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("layer-appear");
+        }
+      });
+
+      setScreen("screen-game");
+      updateHud();
+      beginStage(0, true);
+    }
+
+    function confirmFinishEarly() {
+      playTone("click");
+      showDialog(
+        "📝",
+        "Buka Halaman Refleksi?",
+        "Kamu akan diarahkan ke ringkasan hasil dan pertanyaan refleksi pembelajaran.",
+        [
+          { label: "Batal", primary: false, onClick: closeDialog },
+          {
+            label: "Ya, Buka Refleksi",
+            primary: true,
+            onClick: () => {
+              closeDialog();
+              openReflection();
+            }
+          }
+        ]
+      );
+    }
+
+    function confirmResetGame() {
+      playTone("click");
+      showDialog(
+        "🔄",
+        "Ulang Permainan?",
+        "Progres lapisan Dubai Kunafa dan skor saat ini akan direset.",
+        [
+          { label: "Batal", primary: false, onClick: closeDialog },
+          {
+            label: "Ya, Ulangi",
+            primary: true,
+            onClick: () => {
+              closeDialog();
+              startProduction();
+            }
+          }
+        ]
+      );
+    }
+
+    // =============================================================
+    // 6. HALAMAN REFLEKSI & EKSPOR HASIL
+    // =============================================================
+    function openReflection() {
+      clearTimers();
+      closeQuestionOverlay();
+      setScreen("screen-reflection");
+
+      // Tampilkan lapisan hasil akhir HANYA untuk tahap yang benar-benar terjawab benar (answeredCorrect === true)
+      const checklist = document.getElementById("final-ingredients-checklist");
+      if (checklist) checklist.innerHTML = "";
+
+      let installedCount = 0;
+      STAGES.forEach((st, idx) => {
+        const isInstalled = Boolean(state.answeredCorrect[idx]);
+        if (isInstalled) installedCount += 1;
+
+        const finalLayer = document.getElementById(st.finalLayerId);
+        if (finalLayer) {
+          finalLayer.classList.toggle("hidden", !isInstalled);
+        }
+
+        if (checklist) {
+          const item = document.createElement("div");
+          item.className = `flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${
+            isInstalled
+              ? "bg-[#F1F8E9] border-[#9CCC65] text-[#2E7D32]"
+              : "bg-stone-100 border-stone-300 text-stone-500"
+          }`;
+          item.innerHTML = `
+            <span>${idx + 1}. ${st.ingredientName}</span>
+            <span>${isInstalled ? "✓ Terpasang" : "○ Belum Terpasang"}</span>
+          `;
+          checklist.appendChild(item);
+        }
+      });
+
+      state.layersDone = installedCount;
+      const finalBadge = document.getElementById("final-dish-badge");
+      if (finalBadge) {
+        finalBadge.textContent = `${installedCount} / 7 Bahan Terpasang`;
+      }
+
+      const totalCorrect = Object.values(state.catStats).reduce((s, item) => s + item.correct, 0);
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      document.getElementById("ref-score").textContent = state.score;
+      document.getElementById("ref-layers").textContent = `${installedCount} / 7 Bahan`;
+      document.getElementById("ref-correct-summary").textContent = `${totalCorrect} / ${QUESTIONS.length}`;
+      document.getElementById("ref-accuracy-text").textContent = `Akurasi ${pct}%`;
+
+      let rank = "Pastry Apprentice";
+      if (installedCount === 7) rank = "Master Dubai Kunafa 🏆";
+      else if (installedCount >= 5) rank = "Senior Kunafa Chef ⭐";
+      else if (installedCount >= 3) rank = "Junior Dessert Maker 👨‍🍳";
+      document.getElementById("ref-rank").textContent = rank;
+
+      const grid = document.getElementById("ref-category-grid");
+      grid.innerHTML = "";
+      Object.entries(state.catStats).forEach(([cat, st]) => {
+        const catPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const barCls = catPct >= 75 ? "bg-[#7CB342]" : catPct >= 40 ? "bg-[#E6A82E]" : "bg-[#EF5350]";
+
+        const box = document.createElement("div");
+        box.className = "bg-white p-3.5 rounded-xl border border-[#E6D5B8] space-y-1.5";
+        box.innerHTML = `
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-[#2C1810]">${cat}</span>
+            <span class="text-stone-600">${st.correct}/${st.total} (${catPct}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+            <div class="h-full ${barCls} rounded-full" style="width: ${catPct}%"></div>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    function composeReflectionText() {
+      const nama = document.getElementById("ref-name").value.trim() || "(Belum diisi)";
+      const kelas = document.getElementById("ref-class").value.trim() || "(Belum diisi)";
+      const a1 = document.getElementById("ref-ans-1").value.trim() || "-";
+      const a2 = document.getElementById("ref-ans-2").value.trim() || "-";
+      const a3 = document.getElementById("ref-ans-3").value.trim() || "-";
+      const totalCorrect = Object.values(state.catStats).reduce((s, item) => s + item.correct, 0);
+
+      let perCat = "";
+      Object.entries(state.catStats).forEach(([cat, st]) => {
+        const p = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        perCat += `- ${cat}: ${st.correct}/${st.total} benar (${p}%)\n`;
+      });
+
+      const statusBahan = STAGES.map((st, idx) =>
+        `  ${idx + 1}. ${st.ingredientName}: ${state.answeredCorrect[idx] ? "Terpasang" : "Belum Terpasang"}`
+      ).join("\n");
+
+      return [
+        "RINGKASAN HASIL & REFLEKSI PEMBELAJARAN",
+        "Game: Dubai Kunafa Factory: Misi Peluang Majemuk (oleh ALBANA MAISYA INZANI S.)",
+        "----------------------------------------------------",
+        `Nama Siswa : ${nama}`,
+        `Kelas      : ${kelas}`,
+        `Skor Akhir : ${state.score}`,
+        `Bahan Jadi : ${state.layersDone} / 7 tahap`,
+        `Total Benar: ${totalCorrect} / ${QUESTIONS.length} soal`,
+        "",
+        "Status Bahan Dubai Pistachio Kunafa:",
+        statusBahan,
+        "",
+        "Akurasi per Kategori:",
+        perCat.trim(),
+        "",
+        "Refleksi Diri:",
+        `1. Bagian paling mudah & menantang: ${a1}`,
+        `2. Membedakan penjumlahan (+) & perkalian (×): ${a2}`,
+        `3. Contoh situasi nyata di sekitar: ${a3}`
+      ].join("\n");
+    }
+
+    function copySummary() {
+      playTone("click");
+      const content = composeReflectionText();
+      const helper = document.createElement("textarea");
+      helper.value = content;
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan hasil disalin ke clipboard!", "📋");
+      } catch (e) {
+        showToast("Tidak dapat menyalin otomatis.", "⚠️");
+      }
+      document.body.removeChild(helper);
+    }
+
+    function downloadSummary() {
+      playTone("click");
+      const content = composeReflectionText();
+      const safeName = (document.getElementById("ref-name").value.trim() || "Siswa").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Refleksi_Peluang_Majemuk_${safeName}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("File ringkasan (.txt) berhasil diunduh!", "⬇️");
+    }
+
+    // =============================================================
+    // 7. EVENT LISTENER TERPUSAT
+    // =============================================================
+    function initListeners() {
+      const actions = [
+        ["btn-study-header", openStudyModal],
+        ["btn-study-intro", openStudyModal],
+        ["btn-close-study-top", closeStudyModal],
+        ["btn-close-study-bottom", closeStudyModal],
+        ["btn-audio-header", toggleSound],
+        ["btn-reset-header", confirmResetGame],
+        ["btn-start-game", startProduction],
+        ["btn-reopen-question", reopenQuestion],
+        ["btn-finish-early", confirmFinishEarly],
+        ["btn-open-stage-question", triggerStageQuestion],
+        ["btn-skip-stage", skipCurrentStage],
+        ["btn-peek-stage", peekPlateAtStage],
+        ["btn-close-question", peekPlateAtStage],
+        ["btn-next-stage", handleNextStageClick],
+        ["btn-play-again", startProduction],
+        ["btn-copy-summary", copySummary],
+        ["btn-download-summary", downloadSummary]
+      ];
+
+      actions.forEach(([id, fn]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", fn);
+      });
+
+      document.querySelectorAll(".chip-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playTone("click");
+          const targetId = btn.getAttribute("data-target");
+          const snippet = btn.getAttribute("data-snippet") || "";
+          const ta = document.getElementById(targetId);
+          if (ta && snippet && !ta.value.includes(snippet.trim())) {
+            ta.value = (ta.value ? ta.value.trim() + " " : "") + snippet;
+          }
+          if (ta) ta.focus();
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initListeners);
+    } else {
+      initListeners();
+    }
+  </script>
+</body>
+</html>
